@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+</head>
+<body>
+  <h1>Icon Generator for Substack Comments Extension</h1>
+  <p>Right-click each canvas and "Save image as..." to save the icons:</p>
+
+  <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <div>
+      <p>icon16.png</p>
+      <canvas id="icon16" width="16" height="16"></canvas>
+    </div>
+    <div>
+      <p>icon32.png</p>
+      <canvas id="icon32" width="32" height="32"></canvas>
+    </div>
+    <div>
+      <p>icon48.png</p>
+      <canvas id="icon48" width="48" height="48"></canvas>
+    </div>
+    <div>
+      <p>icon128.png</p>
+      <canvas id="icon128" width="128" height="128"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+
+      // Background - Substack orange
+      ctx.fillStyle = '#FF6719';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.15);
+      ctx.fill();
+
+      // Clipboard icon
+      ctx.fillStyle = 'white';
+      const padding = size * 0.2;
+      const clipW = size * 0.5;
+      const clipH = size * 0.6;
+      const clipX = (size - clipW) / 2;
+      const clipY = size * 0.25;
+
+      // Clipboard body
+      ctx.beginPath();
+      ctx.roundRect(clipX, clipY, clipW, clipH, size * 0.05);
+      ctx.fill();
+
+      // Clipboard clip top
+      const clipTopW = size * 0.25;
+      const clipTopH = size * 0.12;
+      const clipTopX = (size - clipTopW) / 2;
+      const clipTopY = clipY - clipTopH / 2;
+      ctx.beginPath();
+      ctx.roundRect(clipTopX, clipTopY, clipTopW, clipTopH, size * 0.03);
+      ctx.fill();
+
+      // Lines representing text/markdown
+      ctx.fillStyle = '#FF6719';
+      const lineH = size * 0.04;
+      const lineY1 = clipY + clipH * 0.3;
+      const lineY2 = clipY + clipH * 0.5;
+      const lineY3 = clipY + clipH * 0.7;
+      const lineX = clipX + clipW * 0.15;
+      const lineW1 = clipW * 0.7;
+      const lineW2 = clipW * 0.5;
+
+      ctx.fillRect(lineX, lineY1, lineW1, lineH);
+      ctx.fillRect(lineX, lineY2, lineW2, lineH);
+      ctx.fillRect(lineX, lineY3, lineW1, lineH);
+    }
+
+    ['icon16', 'icon32', 'icon48', 'icon128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+  </script>
+</body>
+</html>
